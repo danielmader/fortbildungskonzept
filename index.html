@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Befragung Fortbildungsbedarf</title>
+<style>
+/* VOICE: ruhig, sachlich, kollegial – ein Fragebogen, den man gern ausfüllt
+   IDEA: ein gedruckter Fragebogen mit Ankreuzfeldern, Schritt für Schritt
+   PICTURE: das Formular selbst, eine ruhige Spalte, Fortschritt oben
+   COLOUR and TYPE: Weiß, Tinte #101418, warmes Gelb nur für Fortschritt und Auswahl; Systemschrift (keine externen Fonts, DSGVO)
+   LAYOUT: eine Spalte bis 720px, große Antwortflächen, Navigation unten */
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--muted:#4b5661;--line:#d5dbe0;--soft:#f4f6f8;--acc:#ffd84a;--sel:#fff6cc;--focus:#1f5fbf;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101418;--ink:#e9edf0;--muted:#a4aeb7;--line:#2d363f;--soft:#182028;--sel:#3a3313;--focus:#8ab4ff;--err:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101418;--ink:#e9edf0;--muted:#a4aeb7;--line:#2d363f;--soft:#182028;--sel:#3a3313;--focus:#8ab4ff;--err:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+header .schule{font-size:14px;color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+.meta{color:var(--muted);font-size:15px;margin:0}
+.prog{margin:28px 0 24px}
+.prog .bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s}
+.prog p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.intro{color:var(--muted);margin:0 0 24px}
+.q{border:0;margin:0 0 32px;padding:0}
+.q>legend,.q>.qt{font-weight:650;font-size:17px;margin:0 0 4px;padding:0;line-height:1.35}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--muted)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--sel)}
+.opt input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
+.lk{border:0;margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.lk:last-child{border-bottom:0}
+.lk legend{font-size:16px;margin:0 0 8px;padding:0}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.scale .opt{flex-direction:column;justify-content:center;gap:6px;text-align:center;font-size:14px;line-height:1.25;padding:8px 6px;min-height:64px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;resize:vertical;margin-top:8px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+button{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.5;cursor:wait}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px;margin:16px 0}
+.note.err{border-left:4px solid var(--err)}
+details{margin:20px 0;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+details p{font-size:15px;color:var(--muted)}
+.msg{color:var(--err);font-size:14px;min-height:1.2em;margin:6px 0 0}
+pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;border-radius:8px;max-height:320px;overflow:auto}
+.done{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:24px 0 8px}
+@media(max-width:560px){.scale{gap:4px}.scale .opt{font-size:13px;padding:8px 2px;min-height:72px;hyphens:auto}}
+@media(prefers-reduced-motion:reduce){.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="schule" id="schule"></p>
+    <h1 id="titel">Befragung zum Fortbildungsbedarf</h1>
+    <p class="meta" id="meta"></p>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <noscript><p class="note err">Bitte aktivieren Sie JavaScript, um an der Befragung teilzunehmen.</p></noscript>
+</div>
+<script src="fragebogen.js"></script>
+<script>
+{
+  const app = document.getElementById('app');
+  const KEY = 'fb-befragung-v' + CONFIG.version;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const store = {
+    get(){ try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch(e){ return null; } },
+    set(v){ try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} },
+    clear(){ try { sessionStorage.removeItem(KEY); } catch(e){} }
+  };
+  let code = CONFIG.zugangscode;
+  try { code = new URLSearchParams(location.search).get('code') || code; } catch(e){}
+  const demo = !CONFIG.submitUrl;
+  let state = store.get() || { step: -1, a: {} };
+
+  document.getElementById('schule').textContent = CONFIG.schule;
+  document.getElementById('titel').textContent = CONFIG.titel;
+  document.getElementById('meta').textContent = `Anonym · Dauer ${CONFIG.dauer} · bis ${CONFIG.frist}`;
+  document.title = CONFIG.titel;
+
+  const N = ABSCHNITTE.length;
+  const save = () => store.set(state);
+
+  const optHtml = (q, type, name, value, i, checked, extra='') =>
+    `<label class="opt"><input type="${type}" name="${esc(name)}" id="${esc(name)}-${i}" value="${esc(value)}"${checked?' checked':''}${extra}><span>${esc(value)}</span></label>`;
+
+  function frage(q){
+    const a = state.a[q.id];
+    const hint = q.hinweis ? `<p class="hint">${esc(q.hinweis)}</p>` : '';
+    if (q.typ === 'single' || q.typ === 'multi') {
+      const type = q.typ === 'single' ? 'radio' : 'checkbox';
+      const sel = q.typ === 'single' ? [a] : (a || []);
+      return `<fieldset class="q" data-q="${esc(q.id)}"><legend>${esc(q.titel)}</legend>${hint}
+        <div class="opts">${q.optionen.map((o,i) => optHtml(q, type, q.id, o, i, sel.includes(o))).join('')}</div>
+        <p class="msg" id="msg-${esc(q.id)}"></p></fieldset>`;
+    }
+    if (q.typ === 'likert') {
+      const cur = a || {};
+      return `<div class="q" data-q="${esc(q.id)}"><p class="qt">${esc(q.titel)}</p>${hint}
+        ${q.items.map(it => `<fieldset class="lk"><legend>${esc(it.text)}</legend><div class="scale">
+          ${q.skala.map((s,i) => optHtml(q, 'radio', q.id + '.' + it.id, s, i, cur[it.id] === s)).join('')}
+        </div></fieldset>`).join('')}</div>`;
+    }
+    if (q.typ === 'text') {
+      return `<div class="q"><label class="qt" for="t-${esc(q.id)}">${esc(q.titel)}</label>${hint}
+        <textarea id="t-${esc(q.id)}" data-text="${esc(q.id)}" maxlength="1500">${esc(a || '')}</textarea></div>`;
+    }
+    return '';
+  }
+
+  function render(){
+    const s = state.step;
+    if (s < 0) return renderStart();
+    const ab = ABSCHNITTE[s];
+    const pct = Math.round((s) / N * 100);
+    app.innerHTML = `
+      <div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${s+1}" aria-label="Fortschritt"><i style="width:${Math.max(pct,4)}%"></i></div>
+        <p>Schritt ${s+1} von ${N}</p></div>
+      <form id="f" novalidate>
+        <h2>${esc(ab.titel)}</h2>
+        ${ab.intro ? `<p class="intro">${esc(ab.intro)}</p>` : ''}
+        ${ab.fragen.map(frage).join('')}
+        ${s === N-1 && demo ? '<p class="note">Vorschaumodus: Es werden keine Antworten gesendet.</p>' : ''}
+        <p class="note err" id="err" hidden></p>
+        <div class="nav">
+          <button type="button" id="back">Zurück</button>
+          <button type="submit" class="primary" id="next">${s === N-1 ? 'Antworten absenden' : 'Weiter'}</button>
+        </div>
+      </form>`;
+    const f = document.getElementById('f');
+    f.addEventListener('change', onChange);
+    f.addEventListener('input', onInput);
+    f.addEventListener('submit', e => { e.preventDefault(); if (state.step === N-1) submit(); else go(1); });
+    document.getElementById('back').addEventListener('click', () => go(-1));
+    const h = app.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({preventScroll:true}); }
+    window.scrollTo({top:0});
+  }
+
+  function renderStart(){
+    const begonnen = Object.keys(state.a).length > 0;
+    app.innerHTML = `
+      <div style="margin-top:28px">
+        <p>Liebe Kolleginnen und Kollegen,</p>
+        <p>wir entwickeln ein gemeinsames Fortbildungskonzept für unsere Schule. Damit es zu Ihrem tatsächlichen Bedarf passt, bitten wir Sie um Ihre Einschätzung. Die Befragung hat ${N} kurze Abschnitte. Sie können jederzeit zurückblättern und einzelne Fragen auslassen.</p>
+        <details><summary>Datenschutz und Anonymität</summary>
+          <p>Die Befragung ist anonym. Es werden weder Namen noch IP-Adressen gespeichert, nur Ihre Antworten und das Datum. Angaben zur Person sind freiwillig; Ergebnisse werden nur für Gruppen ab ${CONFIG.mindestN} Antworten ausgewertet. Freitexte werden vor einer Weitergabe auf Hinweise zur Person durchgesehen. Zwischenstände bleiben nur in diesem Browserfenster und werden beim Schließen gelöscht.</p>
+          <p>Fragen beantwortet ${esc(CONFIG.kontakt)}.</p>
+        </details>
+        ${demo ? '<p class="note">Vorschaumodus: In dieser Version werden keine Antworten gesendet.</p>' : ''}
+        <div class="nav" style="border:0;justify-content:flex-start">
+          <button type="button" class="primary" id="start">${begonnen ? 'Weiter, wo Sie aufgehört haben' : 'Befragung starten'}</button>
+          ${begonnen ? '<button type="button" id="neu">Neu beginnen</button>' : ''}
+        </div>
+      </div>`;
+    document.getElementById('start').addEventListener('click', () => { state.step = begonnen ? (state.last || 0) : 0; save(); render(); });
+    const n = document.getElementById('neu');
+    if (n) n.addEventListener('click', () => { state = { step: 0, a: {} }; save(); render(); });
+  }
+
+  function go(d){
+    state.step = Math.min(N-1, Math.max(-1, state.step + d));
+    if (state.step >= 0) state.last = state.step;
+    save(); render();
+  }
+
+  function findQ(id){ for (const ab of ABSCHNITTE) for (const q of ab.fragen) if (q.id === id) return q; return null; }
+
+  function onChange(e){
+    const t = e.target;
+    if (!t.name) return;
+    const [qid, item] = t.name.split('.');
+    const q = findQ(qid); if (!q) return;
+    if (q.typ === 'single') state.a[qid] = t.value;
+    else if (q.typ === 'likert') { state.a[qid] = state.a[qid] || {}; state.a[qid][item] = t.value; }
+    else if (q.typ === 'multi') {
+      const boxes = [...document.querySelectorAll(`input[name="${CSS.escape(qid)}"]`)];
+      let sel = boxes.filter(b => b.checked).map(b => b.value);
+      const msg = document.getElementById('msg-' + qid);
+      if (q.max && sel.length > q.max) {
+        t.checked = false; sel = sel.filter(v => v !== t.value);
+        if (msg) msg.textContent = `Bitte höchstens ${q.max} auswählen.`;
+      } else if (msg) msg.textContent = '';
+      if (qid === 'hindernisse' && t.checked) {
+        const keine = 'Keine Hindernisse';
+        boxes.forEach(b => { if (t.value === keine ? b.value !== keine : b.value === keine) b.checked = false; });
+        sel = boxes.filter(b => b.checked).map(b => b.value);
+      }
+      state.a[qid] = sel;
+    }
+    save();
+  }
+
+  function onInput(e){
+    const t = e.target;
+    if (t.dataset && t.dataset.text) { state.a[t.dataset.text] = t.value; save(); }
+  }
+
+  function payload(){
+    const clean = {};
+    for (const [k, v] of Object.entries(state.a)) {
+      if (Array.isArray(v) ? v.length : (typeof v === 'object' ? Object.keys(v).length : String(v).trim() !== '')) clean[k] = typeof v === 'string' ? v.trim() : v;
+    }
+    return { v: CONFIG.version, code, antworten: clean };
+  }
+
+  async function submit(){
+    const btn = document.getElementById('next'), err = document.getElementById('err');
+    const data = payload();
+    if (demo) return renderDone(data);
+    btn.disabled = true; btn.textContent = 'Wird gesendet …'; err.hidden = true;
+    try {
+      const r = await fetch(CONFIG.submitUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      let ok = false; try { ok = (await r.json()).ok === true; } catch(e){}
+      if (!r.ok || !ok) throw new Error(r.status === 403 ? 'Der Zugangscode fehlt oder ist falsch. Bitte öffnen Sie den Link aus der Einladung.' : 'Der Server hat die Antworten nicht angenommen (Status ' + r.status + ').');
+      renderDone(null);
+    } catch (e) {
+      err.textContent = (e && e.message && !/fetch|network/i.test(e.message) ? e.message : 'Die Antworten konnten nicht gesendet werden. Bitte prüfen Sie die Verbindung und versuchen Sie es erneut.') + ' Ihre Antworten bleiben erhalten.';
+      err.hidden = false; btn.disabled = false; btn.textContent = 'Erneut senden';
+    }
+  }
+
+  function renderDone(demoData){
+    store.clear(); state = { step: -1, a: {} };
+    app.innerHTML = `<p class="done">Vielen Dank!</p>
+      <p>Ihre Antworten ${demoData ? 'wären jetzt gesendet worden' : 'sind angekommen'}. Die Ergebnisse stellen wir im Kollegium vor, sobald die Befragung abgeschlossen ist.</p>
+      ${demoData ? `<p class="note">Vorschaumodus – dieser Datensatz würde übertragen:</p><pre>${esc(JSON.stringify(demoData, null, 2))}</pre>` : ''}
+      <div class="nav" style="border:0;justify-content:flex-start"><button type="button" id="again">Weitere Person (gemeinsam genutzter Rechner)</button></div>`;
+    document.getElementById('again').addEventListener('click', () => { state = { step: -1, a: {} }; render(); });
+    window.scrollTo({top:0});
+  }
+
+  render();
+}
+</script>
+</body>
+</html>
