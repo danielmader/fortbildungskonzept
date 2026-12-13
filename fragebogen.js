@@ -6,11 +6,11 @@
    ============================================================ */
 
 const CONFIG = {
-  schule: 'Name der Schule',
+  schule: 'Gertrud-Luckner-Gewerbeschule Freiburg',
   titel: 'Befragung zum Fortbildungsbedarf',
   frist: '31. März 2027',
   dauer: 'etwa 8 Minuten',
-  kontakt: 'die/den Fortbildungsbeauftragte/n',
+  kontakt: 'die Fortbildungskoordination',
   // Adresse des Empfängers. Leer lassen = Vorschaumodus (es wird nichts gesendet).
   submitUrl: '',
   // Optionaler gemeinsamer Zugangscode gegen Fremdeinsendungen.
@@ -20,11 +20,15 @@ const CONFIG = {
   version: 1,
   // Mindestgruppengröße für gefilterte Auswertungen
   mindestN: 5,
+  // Vorschlag nach Bildungsangebot – mit der Schulleitung abgleichen.
+  // Bereiche mit weniger als 5 Lehrkräften zusammenfassen (Anonymität).
   abteilungen: [
-    'Gewerblich-technische Abteilung',
-    'Kaufmännische Abteilung',
-    'Hauswirtschaft, Pflege, Soziales',
-    'Abteilungsübergreifend tätig'
+    'Nahrung (Bäckerei, Konditorei, Fleischerei, Meisterschule)',
+    'Körperpflege, Augenoptik, Zahnmedizinische Fachangestellte',
+    'Medien, Gestaltung, Fotografie, Textil',
+    'Berufskolleg und Berufsoberschule (Fachhochschulreife, TO, BAS)',
+    'Berufsvorbereitung (AVdual, VAB-O)',
+    'Allgemeinbildende Fächer, bildungsgangübergreifend'
   ]
 };
 
@@ -35,12 +39,12 @@ const ABSCHNITTE = [
   {
     id: 'person',
     titel: 'Zu Ihrer Person',
-    intro: 'Alle Angaben sind freiwillig. Sie dienen nur dazu, den Bedarf nach Abteilungen und Erfahrung zu unterscheiden. Ergebnisse werden nur für Gruppen ab fünf Antworten ausgewiesen.',
+    intro: 'Alle Angaben sind freiwillig. Sie dienen nur dazu, den Bedarf nach Bereichen und Erfahrung zu unterscheiden. Ergebnisse werden nur für Gruppen ab fünf Antworten ausgewiesen.',
     fragen: [
-      { id: 'abteilung', typ: 'single', titel: 'In welcher Abteilung unterrichten Sie überwiegend?',
+      { id: 'abteilung', typ: 'single', titel: 'In welchem Bereich unterrichten Sie überwiegend?',
         optionen: [...CONFIG.abteilungen, 'keine Angabe'] },
       { id: 'funktion', typ: 'single', titel: 'Welche Funktion haben Sie?',
-        optionen: ['Lehrkraft', 'Technische Lehrkraft / Fachlehrkraft', 'Funktionsstelle (z. B. Fachschafts- oder Abteilungsleitung, Koordination)', 'Berufseinstieg (Vorbereitungsdienst oder erste zwei Jahre)', 'keine Angabe'] },
+        optionen: ['Lehrkraft', 'Technische Lehrkraft / Fachlehrkraft', 'Funktionsstelle (z. B. Fachbereichs- oder Abteilungsleitung, Koordination)', 'Berufseinstieg (Vorbereitungsdienst oder erste zwei Jahre)', 'keine Angabe'] },
       { id: 'erfahrung', typ: 'single', titel: 'Wie lange sind Sie im Schuldienst?',
         optionen: ['unter 5 Jahre', '5 bis 15 Jahre', 'über 15 Jahre', 'keine Angabe'] }
     ]
@@ -88,7 +92,7 @@ const ABSCHNITTE = [
     fragen: [
       { id: 'bedarf', typ: 'likert', titel: 'Bedarf je Thema', skala: BEDARF,
         items: [
-          { id: 'fachlich', text: 'Fachliche Aktualisierung im Berufsfeld (neue Technik, Verfahren, Normen)' },
+          { id: 'fachlich', text: 'Fachliche Aktualisierung im Berufsfeld (neue Technik, Verfahren, Materialien, Normen)' },
           { id: 'ordnungen', text: 'Neue Ausbildungsordnungen, Lehrpläne und Prüfungen' },
           { id: 'digital', text: 'Digitale Medien im Unterricht' },
           { id: 'ki', text: 'Künstliche Intelligenz in Unterricht und Prüfung' },
@@ -100,7 +104,7 @@ const ABSCHNITTE = [
           { id: 'bewertung', text: 'Leistungsbeurteilung und Prüfungsgestaltung' },
           { id: 'betriebe', text: 'Zusammenarbeit mit Ausbildungsbetrieben' },
           { id: 'demokratie', text: 'Demokratiebildung und Bildung für nachhaltige Entwicklung' },
-          { id: 'sicherheit', text: 'Arbeitssicherheit in Werkstatt und Labor' },
+          { id: 'sicherheit', text: 'Arbeitssicherheit und Hygiene in Werkstatt, Labor und Backstube' },
           { id: 'gesundheit', text: 'Lehrkräftegesundheit und Selbstorganisation' }
         ] },
       { id: 'fachthemen', typ: 'text', titel: 'Welche fachlichen Themen aus Ihrem Fach oder Berufsfeld sind für Sie besonders dringend?',
